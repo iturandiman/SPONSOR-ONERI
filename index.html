@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İTÜ Randıman · Olası Sponsor Öner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --mud:#2b1f16;
+  --sand:#c9a77c;
+  --orange:#e8731c;
+  --orange-h:#c95f12;
+  --red:#d1281f;
+  --cream:#f1e8dc;
+  --glass:rgba(241,232,220,.08);
+  --glass-h:rgba(241,232,220,.14);
+  --line:rgba(241,232,220,.22);
+}
+*{box-sizing:border-box;min-width:0}
+body{
+  margin:0;
+  min-height:100svh;
+  color:var(--cream);
+  font:15px/1.5 Montserrat,"Segoe UI",Arial,sans-serif;
+  background:var(--mud);
+  overflow-x:clip;
+}
+a{color:inherit}
+
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.shade{
+  position:fixed;inset:0;z-index:0;
+  background:linear-gradient(180deg,rgba(43,31,22,.82),rgba(43,31,22,.90) 55%,rgba(43,31,22,.97));
+}
+
+main{
+  position:relative;z-index:1;
+  max-width:540px;margin:0 auto;
+  padding:32px 20px 36px;
+  display:flex;flex-direction:column;align-items:center;
+}
+
+.top-bar{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:20px;
+}
+.logo{width:120px;height:auto;display:block}
+.back-link{
+  font-size:13px;font-weight:700;text-decoration:none;
+  padding:7px 12px;border-radius:10px;
+  background:var(--glass);border:1px solid var(--line);
+}
+.back-link:hover{border-color:var(--sand);background:var(--glass-h)}
+
+.hero-head{text-align:center;margin-bottom:20px}
+.title{
+  margin:0;
+  font-family:Anton,Impact,sans-serif;
+  font-size:clamp(38px,10vw,54px);
+  line-height:1;
+  color:var(--orange);
+  letter-spacing:.02em;
+}
+.subtitle{margin:6px 0 0;font-size:14px;color:var(--sand);font-weight:600}
+
+.tabs{
+  width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-bottom:22px;
+}
+.tab-btn{
+  min-height:44px;padding:8px 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--glass);
+  color:var(--cream);font:700 14px/1 Montserrat,Arial,sans-serif;
+  cursor:pointer;backdrop-filter:blur(4px);
+}
+.tab-btn.active{
+  background:var(--orange);border-color:var(--orange);color:#fff;
+  box-shadow:3px 3px 0 rgba(0,0,0,.35);
+}
+
+.panel{width:100%;display:none}
+.panel.active{display:block}
+
+form{width:100%;display:grid;gap:18px}
+.grp{display:grid;gap:8px}
+.grp h2{
+  margin:0;display:flex;align-items:center;gap:10px;
+  font:700 14px/1.2 Montserrat,Arial,sans-serif;
+  color:var(--sand);text-align:left;
+}
+.grp h2 b{
+  font-family:Anton,Impact,sans-serif;font-weight:400;
+  font-size:20px;color:var(--orange);line-height:1;
+}
+.grp h2::after{content:"";flex:1;height:1px;background:rgba(201,167,124,.35)}
+.grp h2 em{
+  order:3;font-style:normal;font-weight:600;font-size:11px;
+  padding:2px 8px;border-radius:8px;
+  background:rgba(201,167,124,.18);color:var(--cream);
+}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:500px){.two{grid-template-columns:1fr}}
+
+input,textarea,select{
+  width:100%;padding:12px 14px;border-radius:10px;
+  background:rgba(241,232,220,.08);
+  border:1px solid var(--line);
+  color:var(--cream);
+  font:600 14.5px/1.45 Montserrat,"Segoe UI",Arial,sans-serif;
+  backdrop-filter:blur(4px);
+  outline:none;
+}
+input::placeholder,textarea::placeholder{color:rgba(241,232,220,.45);font-weight:500}
+input:focus,textarea:focus,select:focus{border-color:var(--orange);background:rgba(241,232,220,.13)}
+select option{background:var(--mud);color:var(--cream)}
+textarea{resize:vertical;min-height:80px}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  padding:7px 12px;border-radius:9px;
+  border:1px solid var(--line);background:var(--glass);
+  color:var(--cream);font:700 12.5px/1 Montserrat,Arial,sans-serif;
+  cursor:pointer;
+}
+.chip.selected{background:var(--orange);border-color:var(--orange);color:#fff}
+
+details{
+  border:1px solid var(--line);border-radius:12px;
+  background:rgba(241,232,220,.05);padding:12px 14px;
+}
+summary{
+  cursor:pointer;font-weight:700;font-size:14px;color:var(--sand);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+.det-body{display:grid;gap:10px;margin-top:12px}
+
+.submit-btn{
+  width:100%;min-height:54px;padding:12px 16px;
+  border-radius:10px;border:1px solid var(--orange);
+  background:var(--orange);color:#fff;
+  font:800 16px/1 Montserrat,Arial,sans-serif;
+  cursor:pointer;
+  box-shadow:3px 3px 0 rgba(0,0,0,.35);
+}
+.submit-btn:hover{background:var(--orange-h);border-color:var(--orange-h)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+
+.status{
+  display:none;padding:12px 14px;border-radius:10px;
+  font-size:13.5px;font-weight:700;text-align:left;
+  background:rgba(43,31,22,.9);border:1px solid var(--line);border-left:4px solid var(--orange);
+}
+.status.ok{display:block;border-left-color:#4ade80;color:#bbf7d0}
+.status.err{display:block;border-left-color:var(--red);color:#fecaca}
+
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+@media (max-width:500px){.toolbar{grid-template-columns:1fr}}
+
+.list{display:grid;gap:10px}
+.card{
+  padding:14px 16px;border-radius:10px;text-align:left;
+  background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(4px);
+}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.card-title{font-size:15.5px;font-weight:800;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(201,167,124,.18);color:var(--cream)}
+.pill.sec{background:var(--orange);color:#fff}
+.card-desc{margin:0 0 8px;font-size:13.5px;color:rgba(241,232,220,.88);white-space:pre-line}
+.card-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--sand);border-top:1px solid rgba(201,167,124,.2);padding-top:7px}
+.card-meta a{color:var(--orange);font-weight:700;text-decoration:none}
+.empty{text-align:center;padding:28px 14px;font-size:13.5px;color:var(--sand);background:var(--glass);border:1px solid var(--line);border-radius:10px}
+
+footer{margin-top:30px;text-align:center;font-size:12.5px;opacity:.75;display:flex;flex-direction:column;gap:5px}
+footer a{color:var(--sand);text-decoration:none;font-weight:600}
+footer a:hover{color:var(--orange);text-decoration:underline}
+</style>
+</head>
+<body>
+<video class="bg" id="vid" autoplay muted loop playsinline>
+  <source src="bg-calisma.mp4" type="video/mp4">
+</video>
+<div class="shade"></div>
+
+<main>
+  <div class="top-bar">
+    <img class="logo" src="logo-beyaz.svg" onerror="this.src='https://iturandiman.github.io/LINK-YONLENDIRICI/logo-beyaz.svg'" alt="İTÜ Randıman Takımı" width="120" height="69">
+    <a class="back-link" href="https://iturandiman.github.io/LINK-YONLENDIRICI/" target="_blank" rel="noopener">← Linkler</a>
+  </div>
+
+  <div class="hero-head">
+    <h1 class="title">SPONSOR ÖNER</h1>
+    <p class="subtitle">Firma ekle, direkt Drive listesine düşsün.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" type="button" onclick="switchTab('form')">+ Firma Ekle</button>
+    <button class="tab-btn" type="button" onclick="switchTab('list')">Liste (<span id="itemCount">0</span>)</button>
+  </div>
+
+  <section id="panel-form" class="panel active">
+    <form id="sponsorForm">
+      <div class="grp">
+        <h2><b>01</b> Firma Bilgisi</h2>
+        <input id="firma" type="text" placeholder="Firma Adı *" required>
+        <select id="sektor" required>
+          <option value="Otomotiv ve Otomotiv Yan Sanayi">Otomotiv ve Otomotiv Yan Sanayi</option>
+          <option value="Elektronik ve Yarı İletken">Elektronik ve Yarı İletken</option>
+          <option value="Makine ve İmalat">Makine ve İmalat</option>
+          <option value="Havacılık ve Savunma">Havacılık ve Savunma</option>
+          <option value="Yazılım ve Teknoloji">Yazılım ve Teknoloji</option>
+          <option value="Enerji ve Batarya">Enerji ve Batarya</option>
+          <option value="Lojistik ve Hizmet">Lojistik ve Hizmet</option>
+          <option value="Genel Sanayi">Genel Sanayi</option>
+        </select>
+        <input id="web" type="url" placeholder="Web Sitesi (https://... — opsiyonel)">
+      </div>
+
+      <div class="grp">
+        <h2><b>02</b> Randıman ile Bağlantı</h2>
+        <textarea id="baglanti" placeholder="Neden bu firma? Hangi parça, malzeme veya destek için uygun? *" required></textarea>
+        <div class="two">
+          <input id="destek" type="text" placeholder="Olası Destek Türü (Ayni, Nakdi, CNC...)">
+          <select id="oncelik">
+            <option value="Yüksek">Öncelik: Yüksek</option>
+            <option value="Orta" selected>Öncelik: Orta</option>
+            <option value="Düşük">Öncelik: Düşük</option>
+          </select>
+        </div>
+      </div>
+
+      <details>
+        <summary>+ İletişim & Ek Bilgiler (opsiyonel) <span>▾</span></summary>
+        <div class="det-body">
+          <input id="faaliyet" type="text" placeholder="Faaliyet Alanı / Kısa Açıklama">
+          <input id="urun" type="text" placeholder="İlgili Ürün / Teknoloji">
+          <div class="two">
+            <input id="kisi" type="text" placeholder="İletişim Kişisi">
+            <input id="unvan" type="text" placeholder="Görev / Unvan">
+          </div>
+          <div class="two">
+            <input id="eposta" type="email" placeholder="Kurumsal E-posta">
+            <input id="telefon" type="text" placeholder="Telefon">
+          </div>
+          <input id="kaynak" type="url" placeholder="Kaynak Bağlantısı (https://...)">
+          <input id="iletisimKaynak" type="text" placeholder="İletişim Bilgisi Kaynağı (Web, LinkedIn...)">
+          <textarea id="notlar" placeholder="Ek Notlar"></textarea>
+        </div>
+      </details>
+
+      <div class="grp">
+        <h2><b>03</b> Araştıran Kişi</h2>
+        <input id="arastiran" type="text" placeholder="Adın Soyadın *" required>
+      </div>
+
+      <button id="submitBtn" class="submit-btn" type="submit">Listeye Ekle →</button>
+      <div id="statusMsg" class="status"></div>
+    </form>
+  </section>
+
+  <section id="panel-list" class="panel">
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Firma veya sektör ara..." oninput="renderItems()">
+      <select id="filterSektor" onchange="renderItems()">
+        <option value="">Tüm Sektörler</option>
+        <option value="Otomotiv ve Otomotiv Yan Sanayi">Otomotiv ve Yan Sanayi</option>
+        <option value="Elektronik ve Yarı İletken">Elektronik ve Yarı İletken</option>
+        <option value="Makine ve İmalat">Makine ve İmalat</option>
+        <option value="Havacılık ve Savunma">Havacılık ve Savunma</option>
+        <option value="Yazılım ve Teknoloji">Yazılım ve Teknoloji</option>
+        <option value="Enerji ve Batarya">Enerji ve Batarya</option>
+        <option value="Lojistik ve Hizmet">Lojistik ve Hizmet</option>
+        <option value="Genel Sanayi">Genel Sanayi</option>
+      </select>
+    </div>
+    <div id="itemList" class="list">
+      <div class="empty">Yükleniyor...</div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://docs.google.com/spreadsheets/d/19iSR-H1-pmBy93JZtO6AytGsCfd40bIhh3Hg5nJTslw/edit" target="_blank" rel="noopener">
+      Olası Sponsor Listesi (Drive) →
+    </a>
+    <span>İTÜ Randıman</span>
+  </footer>
+</main>
+
+<script>
+{
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx41vJ6VFiUgsiv_e1moxeWhyUI3bwU00LW1oAroGLbhO0yiWRcoi54HGe4ZLOm7s95/exec';
+
+  let allItems = [];
+
+  const v = document.getElementById('vid');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  else { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+
+  window.switchTab = function(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (tab === 'form' && i === 0) || (tab === 'list' && i === 1));
+    });
+    document.getElementById('panel-form').classList.toggle('active', tab === 'form');
+    document.getElementById('panel-list').classList.toggle('active', tab === 'list');
+    if (tab === 'list') loadItems();
+  };
+
+  async function loadItems() {
+    const listEl = document.getElementById('itemList');
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('BURAYA_')) {
+      listEl.innerHTML = '<div class="empty">Apps Script bağlantısı bekleniyor.</div>';
+      return;
+    }
+    try {
+      const res = await fetch(APPS_SCRIPT_URL);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Okuma hatası');
+      allItems = data.items || [];
+      document.getElementById('itemCount').textContent = allItems.length;
+      renderItems();
+    } catch (err) {
+      listEl.innerHTML = `<div class="empty">Yüklenemedi: ${esc(err.message)}</div>`;
+    }
+  }
+
+  window.renderItems = function() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const s = document.getElementById('filterSektor').value;
+    const filtered = allItems.filter(x =>
+      (!q || (x.firma + ' ' + x.sektor + ' ' + x.baglanti + ' ' + x.arastiran + ' ' + x.destek).toLowerCase().includes(q)) &&
+      (!s || x.sektor === s)
+    );
+    const listEl = document.getElementById('itemList');
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty">Henüz kayıtlı firma yok.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(x => `
+      <article class="card">
+        <div class="card-top">
+          <div class="card-title">${esc(x.firma)}</div>
+          <div class="pills">
+            <span class="pill sec">${esc(x.sektor)}</span>
+            ${x.oncelik ? `<span class="pill">${esc(x.oncelik)}</span>` : ''}
+            <span class="pill">${esc(x.durum || 'İletişime Geçilmedi')}</span>
+          </div>
+        </div>
+        ${x.baglanti ? `<p class="card-desc">${esc(x.baglanti)}</p>` : ''}
+        <div class="card-meta">
+          ${x.arastiran ? `<span>${esc(x.arastiran)}</span><span>·</span>` : ''}
+          <span>${esc(fmtDate(x.tarih))}</span>
+          ${x.destek ? `<span>·</span><span>${esc(x.destek)}</span>` : ''}
+          ${x.web ? `<span>·</span><a href="${escUrl(x.web)}" target="_blank" rel="noopener">Web →</a>` : ''}
+        </div>
+      </article>
+    `).join('');
+  };
+
+  document.getElementById('sponsorForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('statusMsg');
+    const btn = document.getElementById('submitBtn');
+    msg.className = 'status';
+
+    const payload = {
+      firma: document.getElementById('firma').value,
+      sektor: document.getElementById('sektor').value,
+      web: document.getElementById('web').value,
+      faaliyet: document.getElementById('faaliyet').value,
+      urun: document.getElementById('urun').value,
+      baglanti: document.getElementById('baglanti').value,
+      destek: document.getElementById('destek').value,
+      kisi: document.getElementById('kisi').value,
+      unvan: document.getElementById('unvan').value,
+      eposta: document.getElementById('eposta').value,
+      telefon: document.getElementById('telefon').value,
+      kaynak: document.getElementById('kaynak').value,
+      iletisimKaynak: document.getElementById('iletisimKaynak').value,
+      arastiran: document.getElementById('arastiran').value,
+      oncelik: document.getElementById('oncelik').value,
+      notlar: document.getElementById('notlar').value
+    };
+
+    btn.disabled = true;
+    btn.textContent = 'Kaydediliyor...';
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Kayıt başarısız');
+      msg.textContent = 'Firma Olası Sponsor Listesine eklendi!';
+      msg.classList.add('ok');
+      e.target.reset();
+      loadItems();
+    } catch (err) {
+      msg.textContent = err.message;
+      msg.classList.add('err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Listeye Ekle →';
+    }
+  });
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function escUrl(s) {
+    const u = String(s || '').trim();
+    return /^https?:\/\//i.test(u) ? esc(u) : '#';
+  }
+  function fmtDate(s) {
+    const str = String(s || '').trim();
+    const m = str.match(/^(\d{2}\.\d{2}\.\d{4})/);
+    if (m) return m[1];
+    const d = new Date(str);
+    if (!isNaN(d)) {
+      return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+    }
+    return str;
+  }
+
+  if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('BURAYA_')) loadItems();
+}
+</script>
+</body>
+</html>
